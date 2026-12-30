@@ -6,6 +6,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![PHP Lint](https://github.com/shairazi123/pimaipi/actions/workflows/php-lint.yml/badge.svg)](https://github.com/shairazi123/pimaipi/actions/workflows/php-lint.yml)
 
 Pimaipi Resepi ialah laman resepi berbahasa Melayu yang lengkap dengan panel admin, carian, kategori, ulasan pembaca, penilaian bintang, SEO terbina dalam, dan penjana resepi AI pilihan. Setiap resepi ditulis dengan sukatan yang jelas, langkah demi langkah, dan tip berguna supaya sesiapa sahaja boleh memasak di rumah.
 
@@ -237,6 +238,12 @@ pimaipi/
 - Resepi contoh dihasilkan untuk demonstrasi; kredit gambar disimpan dalam medan `image_credit` setiap resepi. Semak hak penggunaan gambar sebelum menerbitkan kandungan baharu.
 - Resepi yang dijana AI hendaklah disemak oleh manusia sebelum diterbitkan. Gunakan mod draf (`--draft` atau matikan **Terus terbitkan**) untuk kawalan kualiti.
 - Kos dan had kadar API AI bergantung kepada pembekal masing-masing.
+
+---
+
+## 🤝 Menyumbang
+
+Sumbangan dialu-alukan! Sila baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk garis panduan. Untuk isu keselamatan, rujuk [SECURITY.md](SECURITY.md).
 
 ---
 
