@@ -1,0 +1,24 @@
+# Apache (pilihan). Untuk Nginx, lihat deploy/nginx.conf.example.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Sekat fail/direktori sensitif
+    RewriteRule ^(config|storage|database|includes|docs|deploy|ai)(/|$) - [F,L]
+    RewriteRule ^admin/includes(/|$) - [F,L]
+    RewriteRule ^install\.php$ - [F,L]
+    RewriteRule ^uploads/.*\.(php|phtml|phar)$ - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+
+    # Laluan cantik -> front controller
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|log|ini|bak|env|sh|bat|ps1|zip|gz)$">
+    Require all denied
+</FilesMatch>

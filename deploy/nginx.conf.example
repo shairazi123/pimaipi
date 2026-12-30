@@ -1,0 +1,77 @@
+# Contoh konfigurasi Nginx + PHP-FPM untuk Pimaipi Resepi (Linux).
+# Letakkan blok `limit_req_zone` dalam konteks `http {}` (fail ini disertakan di situ).
+# Sesuaikan server_name, root dan laluan soket PHP-FPM.
+
+limit_req_zone $binary_remote_addr zone=pimaipi_login:10m rate=12r/m;
+
+server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    root /var/www/pimaipi;
+    index index.php index.html;
+    charset utf-8;
+    client_max_body_size 20m;
+
+    # Sekat fail/direktori sensitif
+    location ^~ /config/   { return 404; }
+    location ^~ /storage/  { return 404; }
+    location ^~ /database/ { return 404; }
+    location ^~ /includes/ { return 404; }
+    location ^~ /docs/     { return 404; }
+    location ^~ /deploy/   { return 404; }
+    location ^~ /ai/       { return 404; }
+    location = /install.php { return 404; }
+    location ^~ /admin/includes/ { return 404; }
+
+    # Had kadar log masuk admin
+    location = /admin/login.php {
+        limit_req zone=pimaipi_login burst=6 nodelay;
+        limit_req_status 429;
+
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 300s;
+        fastcgi_send_timeout 300s;
+
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    # Panel admin: jangan diindeks
+    location ~ ^/admin/.*\.php$ {
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 300s;
+        fastcgi_send_timeout 300s;
+
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    # Jangan jalankan PHP dalam folder upload
+    location ~* ^/uploads/.*\.(php|phtml|phar)$ { return 404; }
+
+    # Jangan dedahkan fail sensitif
+    location ~* \.(sql|md|log|ini|bak|env|sh|bat|ps1|db|sqlite|example)$ { return 404; }
+    location ~ /\. { deny all; }
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 300s;
+        fastcgi_send_timeout 300s;
+    }
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+}

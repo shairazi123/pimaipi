@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /ai/
+Disallow: /install.php
+
+Sitemap: https://pimaipi.my/sitemap.xml
+Sitemap: https://pimaipi.my/sitemap.php
